@@ -6,7 +6,7 @@ COPY src/main src/main
 RUN --mount=type=cache,target=/root/.gradle ./gradlew installDist --no-daemon
 RUN native-image -march=compatibility -O2 -Dsun.net.httpserver.maxReqTime=10 --initialize-at-build-time=klite.slf4j.Slf4jRedirectorCreator --initialize-at-run-time=jdk.internal.event.EventHelper -cp "build/install/klite-auth/lib/*" -o auth ee.tenman.auth.MainKt
 
-FROM debian:13-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* && useradd -r user
 COPY --from=build /app/auth /app/auth
 ENV PORT=8083 ENV=prod
